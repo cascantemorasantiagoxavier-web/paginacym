@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CYM</title>
+  <link rel="icon" href="https://cascantemorasantiagoxavier-web.github.io/distribuidoracym/icon.png">
   <style>
     :root {
       --azul: #1F4E8C;
@@ -15,6 +16,7 @@
       --linea: #DADDE2;
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: system-ui, "Segoe UI", Arial, sans-serif;
       margin: 0;
@@ -23,14 +25,17 @@
     }
     button { font: inherit; cursor: pointer; border: 0; }
 
-    /* Encabezado blanco fijo */
+    /* ===== ENCABEZADO ===== */
     header {
       position: sticky;
       top: 0;
       z-index: 20;
-      background: #fff;
-      box-shadow: 0 1px 0 var(--linea);
-      padding: 10px 14px 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+    }
+    .franja {
+      background: var(--azul);
+      padding: 10px 14px;
+      border-bottom: 4px solid var(--amarillo);
     }
     .fila {
       max-width: 1180px;
@@ -40,22 +45,40 @@
       justify-content: space-between;
       gap: 12px;
     }
-    .marca { font-weight: 800; font-size: 18px; color: var(--asfalto); line-height: 1.15; }
-    .marca small { display: block; font-weight: 500; font-size: 12px; color: var(--gris); }
+    .marca {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #fff;
+    }
+    .marca img {
+      height: 46px;
+      width: auto;
+      display: block;
+      background: #fff;
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+    .marca div { font-weight: 800; font-size: 18px; line-height: 1.15; }
+    .marca small { display: block; font-weight: 500; font-size: 12px; opacity: 0.85; }
     .btn-pedido {
       background: var(--amarillo);
       color: var(--tinta);
-      font-weight: 700;
+      font-weight: 800;
       height: 44px;
       padding: 0 16px;
       border-radius: 10px;
       white-space: nowrap;
     }
+    .busqueda {
+      background: #fff;
+      padding: 10px 14px 12px;
+    }
     #buscador {
       display: block;
       width: 100%;
       max-width: 1180px;
-      margin: 10px auto 0;
+      margin: 0 auto;
       height: 48px;
       padding: 0 16px;
       font-size: 16px;
@@ -83,7 +106,46 @@
     }
     .chip.activo { background: var(--azul); color: #fff; box-shadow: none; }
 
-    /* Panel del pedido */
+    /* ===== PORTADA ===== */
+    .portada {
+      background: var(--asfalto);
+      color: #fff;
+      padding: 44px 14px;
+    }
+    .portada .contenido {
+      max-width: 1180px;
+      margin: 0 auto;
+      border-left: 8px solid var(--amarillo);
+      padding-left: 20px;
+    }
+    .portada h1 {
+      margin: 0 0 12px;
+      font-size: 40px;
+      line-height: 1.1;
+      max-width: 640px;
+    }
+    .portada p {
+      margin: 0 0 22px;
+      font-size: 18px;
+      line-height: 1.4;
+      max-width: 560px;
+      opacity: 0.9;
+    }
+    .botones { display: flex; flex-wrap: wrap; gap: 10px; }
+    .boton {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 48px;
+      padding: 0 22px;
+      border-radius: 10px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .boton.amarillo { background: var(--amarillo); color: var(--tinta); }
+    .boton.verde { background: #25D366; color: #073B1B; }
+
+    /* ===== PANEL DEL PEDIDO ===== */
     #panel {
       display: none;
       max-width: 1180px;
@@ -130,7 +192,7 @@
     .vaciar { background: #fff; box-shadow: inset 0 0 0 1.5px var(--linea); }
     .whatsapp { background: #25D366; color: #073B1B; }
 
-    /* Tarjetas */
+    /* ===== TARJETAS ===== */
     main {
       max-width: 1180px;
       margin: 0 auto;
@@ -138,6 +200,7 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 12px;
+      scroll-margin-top: 190px;
     }
     .tarjeta {
       display: flex;
@@ -187,29 +250,67 @@
     }
     .vacio { grid-column: 1 / -1; text-align: center; padding: 30px; color: var(--gris); }
 
+    /* ===== PIE ===== */
     footer {
-      background: var(--asfalto);
+      background: var(--azul);
+      border-top: 4px solid var(--amarillo);
       color: #fff;
       text-align: center;
-      padding: 22px;
+      padding: 24px;
       margin-top: 10px;
       font-size: 15px;
+    }
+    footer img {
+      height: 54px;
+      display: block;
+      margin: 0 auto 10px;
+      background: #fff;
+      padding: 4px 10px;
+      border-radius: 8px;
     }
     footer b { display: block; font-size: 17px; margin-bottom: 4px; }
 
     @media (max-width: 900px) { main { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 460px) { .foto { height: 130px; } .cuerpo h3 { font-size: 13px; } }
+    @media (max-width: 460px) {
+      .foto { height: 130px; }
+      .cuerpo h3 { font-size: 13px; }
+      .marca img { height: 38px; }
+      .marca div { font-size: 15px; }
+      .btn-pedido { padding: 0 12px; }
+      .portada { padding: 30px 14px; }
+      .portada h1 { font-size: 28px; }
+      .portada p { font-size: 16px; }
+      .boton { flex: 1; padding: 0 12px; }
+    }
   </style>
 </head>
 <body>
   <header>
-    <div class="fila">
-      <div class="marca">Distribuidora C y M<small>Todo en ferretería</small></div>
-      <button class="btn-pedido" id="verPedido">🛒 Pedido (<span id="cantidad">0</span>) · ₡<span id="total">0</span></button>
+    <div class="franja">
+      <div class="fila">
+        <div class="marca">
+          <img src="https://cascantemorasantiagoxavier-web.github.io/distribuidoracym/logo.webp" alt="Logo C y M">
+          <div>Distribuidora C y M<small>Todo en ferretería</small></div>
+        </div>
+        <button class="btn-pedido" id="verPedido">🛒 Pedido (<span id="cantidad">0</span>) · ₡<span id="total">0</span></button>
+      </div>
     </div>
-    <input id="buscador" type="search" placeholder="Buscar un producto...">
-    <div class="chips" id="chips"></div>
+    <div class="busqueda">
+      <input id="buscador" type="search" placeholder="Buscar un producto...">
+      <div class="chips" id="chips"></div>
+    </div>
   </header>
+
+  <section class="portada">
+    <div class="contenido">
+      <h1>Todo para su obra, en un solo lugar</h1>
+      <p>Herramientas y ferretería de las mejores marcas. Arme su pedido aquí y nosotros se lo atendemos por WhatsApp.</p>
+      <div class="botones">
+        <a class="boton amarillo" href="#productos">Ver productos</a>
+        <a class="boton verde" href="https://wa.me/50688957918" target="_blank">Escribir por WhatsApp</a>
+      </div>
+    </div>
+  </section>
 
   <div id="panel">
     <div class="pedido">
@@ -225,16 +326,16 @@
   <main id="productos"></main>
 
   <footer>
+    <img src="https://cascantemorasantiagoxavier-web.github.io/distribuidoracym/logo.webp" alt="Logo C y M">
     <b>Distribuidora C y M</b>
     Pedidos por WhatsApp: 8895-7918
   </footer>
 
   <script>
     const TELEFONO = "50688957918";
-    // Las fotos viven en la tienda real. Si algún día cambia la dirección, solo cambie esta línea.
     const FOTOS = "https://cascantemorasantiagoxavier-web.github.io/distribuidoracym/pi/";
 
-    // Productos reales de nuestro catálogo. Todas las líneas llevan coma, menos la última.
+    // Todas las líneas llevan coma, menos la última.
     const productos = [
       { nombre: "Martillo cabo forjado de una pieza 20 oz Truper", precio: 11622, categoria: "Herramientas manuales", foto: "truper_c_MXC-20.webp" },
       { nombre: "Serrucho de mano para gypsum Truper", precio: 4046, categoria: "Herramientas manuales", foto: "truper_c_STP-6X.webp" },
@@ -294,7 +395,7 @@
     }
     buscador.addEventListener("input", pintar);
 
-    // ===== El carrito: { indice del producto: cantidad } =====
+    // El carrito: { número del producto: cantidad }
     let carrito = {};
 
     function mostrar() {
