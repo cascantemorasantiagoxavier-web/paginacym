@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CYM</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f5f5f5;
+      color: #222;
+      text-align: center;
+    }
+    h1 {
+      background: #1B4079;
+      color: white;
+      margin: 0;
+      padding: 30px;
+      font-size: 48px;
+    }
+    p {
+      font-size: 22px;
+      padding: 20px;
+    }
+    .carrito {
+      position: sticky;
+      top: 0;
+      background: #FFC400;
+      padding: 12px;
+      font-weight: bold;
+      font-size: 18px;
+    }
+    .carrito button {
+      background: #1B4079;
+      color: white;
+      margin-left: 12px;
+      padding: 6px 14px;
+    }
+    .carrito button.whatsapp {
+      background: #25D366;
+      color: #073B1B;
+    }
+    .productos {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      padding: 20px;
+    }
+    .tarjeta {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    .foto {
+      background: #ddd;
+      height: 120px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+    .precio {
+      font-size: 20px;
+      font-weight: bold;
+      color: #1B4079;
+      padding: 0;
+    }
+    button {
+      background: #FFC400;
+      border: 0;
+      border-radius: 20px;
+      padding: 10px 20px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    @media (max-width: 800px) {
+      .productos {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      h1 {
+        font-size: 36px;
+      }
+    }
+    @media (max-width: 480px) {
+      .productos {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>CYM</h1>
+
+  <div class="carrito">
+    🛒 Carrito: <span id="cantidad">0</span> productos · Total: ₡<span id="total">0</span>
+    <button id="vaciar">Vaciar</button>
+    <button id="pedir" class="whatsapp">Pedir por WhatsApp</button>
+  </div>
+
+  <p>Distribuidora C y M: todo en ferretería.</p>
+
+  <div class="productos" id="productos"></div>
+
+  <script>
+    // CAMBIE ESTE NUMERO por el WhatsApp de la tienda: 506 y los 8 digitos.
+    const TELEFONO = "50688957918";
+    // La lista de productos. Para agregar uno, copie una línea.
+    // Todas llevan coma al final, menos la última.
+    const productos = [
+      { nombre: "Martillo", precio: 4500 },
+      { nombre: "Destornillador", precio: 2200 },
+      { nombre: "Cinta métrica", precio: 3100 },
+      { nombre: "Taladro", precio: 28000 },
+      { nombre: "Alicate", precio: 3800 },
+      { nombre: "Llave ajustable", precio: 5200 },
+      { nombre: "Sierra", precio: 6700 }
+    ];
+
+    // Dibujar una tarjeta por cada producto.
+    const contenedor = document.getElementById("productos");
+    productos.forEach(function (p, i) {
+      contenedor.innerHTML += `
+        <div class="tarjeta">
+          <div class="foto"></div>
+          <h3>${p.nombre}</h3>
+          <p class="precio">₡${p.precio.toLocaleString("es-CR")}</p>
+          <button class="agregar" data-indice="${i}">Agregar</button>
+        </div>`;
+    });
+
+    // El carrito.
+    let carrito = [];
+
+    function mostrar() {
+      let total = 0;
+      carrito.forEach(function (p) {
+        total = total + p.precio;
+      });
+      document.getElementById("cantidad").textContent = carrito.length;
+      document.getElementById("total").textContent = total.toLocaleString("es-CR");
+    }
+
+    document.querySelectorAll(".agregar").forEach(function (boton) {
+      boton.addEventListener("click", function () {
+        carrito.push(productos[boton.dataset.indice]);
+        mostrar();
+      });
+    });
+
+    document.getElementById("vaciar").addEventListener("click", function () {
+      carrito = [];
+      mostrar();
+    });
+
+    // El pedido por WhatsApp.
+    function armarMensaje() {
+      const cuenta = {};
+      carrito.forEach(function (p) {
+        if (!cuenta[p.nombre]) {
+          cuenta[p.nombre] = { precio: p.precio, cantidad: 0 };
+        }
+        cuenta[p.nombre].cantidad++;
+      });
+
+      let texto = "Hola, quiero hacer este pedido:\n";
+      let total = 0;
+      for (const nombre in cuenta) {
+        const c = cuenta[nombre];
+        const subtotal = c.precio * c.cantidad;
+        total = total + subtotal;
+        texto += "- " + c.cantidad + " x " + nombre + ": ₡" + subtotal.toLocaleString("es-CR") + "\n";
+      }
+      texto += "Total: ₡" + total.toLocaleString("es-CR");
+      return texto;
+    }
+
+    document.getElementById("pedir").addEventListener("click", function () {
+      if (carrito.length === 0) {
+        alert("El carrito está vacío. Agregue productos primero.");
+        return;
+      }
+      const enlace = "https://wa.me/" + TELEFONO + "?text=" + encodeURIComponent(armarMensaje());
+      window.open(enlace, "_blank");
+    });
+  </script>
+</body>
+</html>
