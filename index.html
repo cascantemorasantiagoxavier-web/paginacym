@@ -5,183 +5,371 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CYM</title>
   <style>
+    :root {
+      --azul: #1F4E8C;
+      --amarillo: #F5B700;
+      --asfalto: #2B2F35;
+      --concreto: #ECEEF1;
+      --tinta: #1B1E22;
+      --gris: #5E656E;
+      --linea: #DADDE2;
+    }
+    * { box-sizing: border-box; }
     body {
-      font-family: Arial, sans-serif;
+      font-family: system-ui, "Segoe UI", Arial, sans-serif;
       margin: 0;
-      background: #f5f5f5;
-      color: #222;
-      text-align: center;
+      background: var(--concreto);
+      color: var(--tinta);
     }
-    h1 {
-      background: #1B4079;
-      color: white;
-      margin: 0;
-      padding: 30px;
-      font-size: 48px;
-    }
-    p {
-      font-size: 22px;
-      padding: 20px;
-    }
-    .carrito {
+    button { font: inherit; cursor: pointer; border: 0; }
+
+    /* Encabezado blanco fijo */
+    header {
       position: sticky;
       top: 0;
-      background: #FFC400;
-      padding: 12px;
-      font-weight: bold;
+      z-index: 20;
+      background: #fff;
+      box-shadow: 0 1px 0 var(--linea);
+      padding: 10px 14px 12px;
+    }
+    .fila {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .marca { font-weight: 800; font-size: 18px; color: var(--asfalto); line-height: 1.15; }
+    .marca small { display: block; font-weight: 500; font-size: 12px; color: var(--gris); }
+    .btn-pedido {
+      background: var(--amarillo);
+      color: var(--tinta);
+      font-weight: 700;
+      height: 44px;
+      padding: 0 16px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+    #buscador {
+      display: block;
+      width: 100%;
+      max-width: 1180px;
+      margin: 10px auto 0;
+      height: 48px;
+      padding: 0 16px;
+      font-size: 16px;
+      border: 2px solid var(--asfalto);
+      border-radius: 12px;
+      outline: none;
+    }
+    #buscador:focus-visible { border-color: var(--azul); }
+    .chips {
+      max-width: 1180px;
+      margin: 10px auto 0;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+    }
+    .chip {
+      background: #fff;
+      color: var(--asfalto);
+      box-shadow: inset 0 0 0 1.5px var(--linea);
+      padding: 8px 14px;
+      border-radius: 18px;
+      font-weight: 700;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+    .chip.activo { background: var(--azul); color: #fff; box-shadow: none; }
+
+    /* Panel del pedido */
+    #panel {
+      display: none;
+      max-width: 1180px;
+      margin: 14px auto 0;
+      padding: 0 14px;
+    }
+    #panel.abierto { display: block; }
+    .pedido {
+      background: #fff;
+      border: 1px solid var(--linea);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .linea {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--concreto);
+    }
+    .linea .nombre { flex: 1; font-size: 14px; font-weight: 600; }
+    .linea .sub { font-weight: 800; min-width: 80px; text-align: right; }
+    .mas, .menos {
+      width: 32px; height: 32px;
+      border-radius: 8px;
+      background: var(--concreto);
+      font-weight: 800;
       font-size: 18px;
     }
-    .carrito button {
-      background: #1B4079;
-      color: white;
-      margin-left: 12px;
-      padding: 6px 14px;
+    .total-fila {
+      display: flex;
+      justify-content: space-between;
+      font-size: 20px;
+      font-weight: 800;
+      padding: 14px 0 10px;
     }
-    .carrito button.whatsapp {
-      background: #25D366;
-      color: #073B1B;
+    .acciones { display: flex; gap: 10px; }
+    .acciones button {
+      flex: 1;
+      height: 46px;
+      border-radius: 10px;
+      font-weight: 700;
     }
-    .productos {
+    .vaciar { background: #fff; box-shadow: inset 0 0 0 1.5px var(--linea); }
+    .whatsapp { background: #25D366; color: #073B1B; }
+
+    /* Tarjetas */
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
-      padding: 20px;
+      gap: 12px;
     }
     .tarjeta {
-      background: white;
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+      border: 1px solid #E1E4E8;
       border-radius: 12px;
-      padding: 20px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      overflow: hidden;
     }
     .foto {
-      background: #ddd;
-      height: 120px;
-      border-radius: 8px;
-      margin-bottom: 12px;
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
     }
+    .foto img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .cuerpo {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 8px 12px 12px;
+      border-top: 1px solid #EEF0F2;
+    }
+    .cat { font-size: 11px; font-weight: 800; color: var(--gris); }
+    .cuerpo h3 { font-size: 14px; line-height: 1.3; margin: 4px 0 10px; }
     .precio {
-      font-size: 20px;
-      font-weight: bold;
-      color: #1B4079;
-      padding: 0;
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--azul);
+      color: #fff;
+      border-radius: 8px;
+      padding: 0 12px;
+      height: 38px;
+      font-weight: 900;
+      font-size: 18px;
     }
-    button {
-      background: #FFC400;
-      border: 0;
-      border-radius: 20px;
-      padding: 10px 20px;
-      font-weight: bold;
-      cursor: pointer;
+    .agregar {
+      margin-top: 8px;
+      height: 40px;
+      border-radius: 8px;
+      background: var(--amarillo);
+      color: var(--tinta);
+      font-weight: 800;
     }
-    @media (max-width: 800px) {
-      .productos {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      h1 {
-        font-size: 36px;
-      }
+    .vacio { grid-column: 1 / -1; text-align: center; padding: 30px; color: var(--gris); }
+
+    footer {
+      background: var(--asfalto);
+      color: #fff;
+      text-align: center;
+      padding: 22px;
+      margin-top: 10px;
+      font-size: 15px;
     }
-    @media (max-width: 480px) {
-      .productos {
-        grid-template-columns: 1fr;
-      }
-    }
+    footer b { display: block; font-size: 17px; margin-bottom: 4px; }
+
+    @media (max-width: 900px) { main { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 460px) { .foto { height: 130px; } .cuerpo h3 { font-size: 13px; } }
   </style>
 </head>
 <body>
-  <h1>CYM</h1>
+  <header>
+    <div class="fila">
+      <div class="marca">Distribuidora C y M<small>Todo en ferretería</small></div>
+      <button class="btn-pedido" id="verPedido">🛒 Pedido (<span id="cantidad">0</span>) · ₡<span id="total">0</span></button>
+    </div>
+    <input id="buscador" type="search" placeholder="Buscar un producto...">
+    <div class="chips" id="chips"></div>
+  </header>
 
-  <div class="carrito">
-    🛒 Carrito: <span id="cantidad">0</span> productos · Total: ₡<span id="total">0</span>
-    <button id="vaciar">Vaciar</button>
-    <button id="pedir" class="whatsapp">Pedir por WhatsApp</button>
+  <div id="panel">
+    <div class="pedido">
+      <div id="lista"></div>
+      <div class="total-fila"><span>Total</span><span>₡<span id="total2">0</span></span></div>
+      <div class="acciones">
+        <button class="vaciar" id="vaciar">Vaciar</button>
+        <button class="whatsapp" id="pedir">Pedir por WhatsApp</button>
+      </div>
+    </div>
   </div>
 
-  <p>Distribuidora C y M: todo en ferretería.</p>
+  <main id="productos"></main>
 
-  <div class="productos" id="productos"></div>
+  <footer>
+    <b>Distribuidora C y M</b>
+    Pedidos por WhatsApp: 8895-7918
+  </footer>
 
   <script>
-    // CAMBIE ESTE NUMERO por el WhatsApp de la tienda: 506 y los 8 digitos.
     const TELEFONO = "50688957918";
-    // La lista de productos. Para agregar uno, copie una línea.
-    // Todas llevan coma al final, menos la última.
+    // Las fotos viven en la tienda real. Si algún día cambia la dirección, solo cambie esta línea.
+    const FOTOS = "https://cascantemorasantiagoxavier-web.github.io/distribuidoracym/pi/";
+
+    // Productos reales de nuestro catálogo. Todas las líneas llevan coma, menos la última.
     const productos = [
-      { nombre: "Martillo", precio: 4500 },
-      { nombre: "Destornillador", precio: 2200 },
-      { nombre: "Cinta métrica", precio: 3100 },
-      { nombre: "Taladro", precio: 28000 },
-      { nombre: "Alicate", precio: 3800 },
-      { nombre: "Llave ajustable", precio: 5200 },
-      { nombre: "Sierra", precio: 6700 }
+      { nombre: "Martillo cabo forjado de una pieza 20 oz Truper", precio: 11622, categoria: "Herramientas manuales", foto: "truper_c_MXC-20.webp" },
+      { nombre: "Serrucho de mano para gypsum Truper", precio: 4046, categoria: "Herramientas manuales", foto: "truper_c_STP-6X.webp" },
+      { nombre: "Alicate punta Pretul 6 pulgadas", precio: 1470, categoria: "Herramientas manuales", foto: "truper_c_PPC-6P.webp" },
+      { nombre: "Cinta métrica amarilla Pretul 3 m", precio: 609, categoria: "Medición", foto: "truper_c_PRO-3MEB.webp" },
+      { nombre: "Nivel profesional Truper 48 pulgadas", precio: 9991, categoria: "Medición", foto: "truper_c_NP-48.webp" },
+      { nombre: "Juego de llaves Allen Truper (mm y estándar)", precio: 6940, categoria: "Juegos y puntas", foto: "truper_c_ALL-25.webp" },
+      { nombre: "Juego de llaves Torx 9 piezas Truper", precio: 2784, categoria: "Juegos y puntas", foto: "truper_c_TORX-9.webp" },
+      { nombre: "Punta para taladro Phillips PH2, 5 piezas", precio: 990, categoria: "Juegos y puntas", foto: "truper_c_PUDE-1202.webp" }
     ];
 
-    // Dibujar una tarjeta por cada producto.
     const contenedor = document.getElementById("productos");
-    productos.forEach(function (p, i) {
-      contenedor.innerHTML += `
-        <div class="tarjeta">
-          <div class="foto"></div>
-          <h3>${p.nombre}</h3>
-          <p class="precio">₡${p.precio.toLocaleString("es-CR")}</p>
-          <button class="agregar" data-indice="${i}">Agregar</button>
-        </div>`;
-    });
+    const chips = document.getElementById("chips");
+    const buscador = document.getElementById("buscador");
+    let categoriaActual = "Todos";
 
-    // El carrito.
-    let carrito = [];
+    function colones(n) { return n.toLocaleString("es-CR"); }
 
-    function mostrar() {
-      let total = 0;
-      carrito.forEach(function (p) {
-        total = total + p.precio;
-      });
-      document.getElementById("cantidad").textContent = carrito.length;
-      document.getElementById("total").textContent = total.toLocaleString("es-CR");
+    function limpiar(texto) {
+      return texto.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
     }
 
-    document.querySelectorAll(".agregar").forEach(function (boton) {
-      boton.addEventListener("click", function () {
-        carrito.push(productos[boton.dataset.indice]);
-        mostrar();
+    function pintar() {
+      const buscado = limpiar(buscador.value);
+      let html = "";
+      productos.forEach(function (p, i) {
+        if (categoriaActual !== "Todos" && p.categoria !== categoriaActual) return;
+        if (!limpiar(p.nombre).includes(buscado)) return;
+        html += `
+          <div class="tarjeta">
+            <div class="foto"><img src="${FOTOS + p.foto}" alt="${p.nombre}" loading="lazy"></div>
+            <div class="cuerpo">
+              <span class="cat">${p.categoria}</span>
+              <h3>${p.nombre}</h3>
+              <div class="precio">₡${colones(p.precio)}</div>
+              <button class="agregar" data-indice="${i}">Agregar</button>
+            </div>
+          </div>`;
       });
-    });
+      contenedor.innerHTML = html || '<p class="vacio">No encontramos productos con esa búsqueda.</p>';
+    }
 
-    document.getElementById("vaciar").addEventListener("click", function () {
-      carrito = [];
+    const categorias = ["Todos"].concat([...new Set(productos.map(function (p) { return p.categoria; }))]);
+    function pintarChips() {
+      chips.innerHTML = "";
+      categorias.forEach(function (c) {
+        const b = document.createElement("button");
+        b.className = "chip" + (c === categoriaActual ? " activo" : "");
+        b.textContent = c;
+        b.addEventListener("click", function () {
+          categoriaActual = c;
+          pintarChips();
+          pintar();
+        });
+        chips.appendChild(b);
+      });
+    }
+    buscador.addEventListener("input", pintar);
+
+    // ===== El carrito: { indice del producto: cantidad } =====
+    let carrito = {};
+
+    function mostrar() {
+      let cantidad = 0;
+      let total = 0;
+      let html = "";
+      for (const i in carrito) {
+        const p = productos[i];
+        const c = carrito[i];
+        cantidad += c;
+        total += p.precio * c;
+        html += `
+          <div class="linea">
+            <span class="nombre">${p.nombre}</span>
+            <button class="menos" data-indice="${i}">−</button>
+            <b>${c}</b>
+            <button class="mas" data-indice="${i}">+</button>
+            <span class="sub">₡${colones(p.precio * c)}</span>
+          </div>`;
+      }
+      document.getElementById("cantidad").textContent = cantidad;
+      document.getElementById("total").textContent = colones(total);
+      document.getElementById("total2").textContent = colones(total);
+      document.getElementById("lista").innerHTML = html || "<p>Todavía no ha agregado productos.</p>";
+    }
+
+    contenedor.addEventListener("click", function (e) {
+      const boton = e.target.closest(".agregar");
+      if (!boton) return;
+      const i = boton.dataset.indice;
+      carrito[i] = (carrito[i] || 0) + 1;
       mostrar();
     });
 
-    // El pedido por WhatsApp.
-    function armarMensaje() {
-      const cuenta = {};
-      carrito.forEach(function (p) {
-        if (!cuenta[p.nombre]) {
-          cuenta[p.nombre] = { precio: p.precio, cantidad: 0 };
-        }
-        cuenta[p.nombre].cantidad++;
-      });
-
-      let texto = "Hola, quiero hacer este pedido:\n";
-      let total = 0;
-      for (const nombre in cuenta) {
-        const c = cuenta[nombre];
-        const subtotal = c.precio * c.cantidad;
-        total = total + subtotal;
-        texto += "- " + c.cantidad + " x " + nombre + ": ₡" + subtotal.toLocaleString("es-CR") + "\n";
+    document.getElementById("lista").addEventListener("click", function (e) {
+      const mas = e.target.closest(".mas");
+      const menos = e.target.closest(".menos");
+      if (mas) carrito[mas.dataset.indice]++;
+      if (menos) {
+        const i = menos.dataset.indice;
+        carrito[i]--;
+        if (carrito[i] <= 0) delete carrito[i];
       }
-      texto += "Total: ₡" + total.toLocaleString("es-CR");
-      return texto;
-    }
+      mostrar();
+    });
+
+    document.getElementById("verPedido").addEventListener("click", function () {
+      document.getElementById("panel").classList.toggle("abierto");
+    });
+
+    document.getElementById("vaciar").addEventListener("click", function () {
+      carrito = {};
+      mostrar();
+    });
 
     document.getElementById("pedir").addEventListener("click", function () {
-      if (carrito.length === 0) {
-        alert("El carrito está vacío. Agregue productos primero.");
+      if (Object.keys(carrito).length === 0) {
+        alert("El pedido está vacío. Agregue productos primero.");
         return;
       }
-      const enlace = "https://wa.me/" + TELEFONO + "?text=" + encodeURIComponent(armarMensaje());
-      window.open(enlace, "_blank");
+      let texto = "Hola, quiero hacer este pedido:\n";
+      let total = 0;
+      for (const i in carrito) {
+        const p = productos[i];
+        const sub = p.precio * carrito[i];
+        total += sub;
+        texto += "- " + carrito[i] + " x " + p.nombre + ": ₡" + colones(sub) + "\n";
+      }
+      texto += "Total: ₡" + colones(total);
+      window.open("https://wa.me/" + TELEFONO + "?text=" + encodeURIComponent(texto), "_blank");
     });
+
+    pintarChips();
+    pintar();
+    mostrar();
   </script>
 </body>
 </html>
