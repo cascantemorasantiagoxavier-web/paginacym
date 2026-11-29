@@ -44,7 +44,8 @@
     </defs>
   </svg>
 
-  <div class="promo" id="anuncio"><div class="wrap"><span class="msg" id="anuncioFila"></span></div></div>
+  <div class="avance" id="avanceLectura" aria-hidden="true"></div>
+  <div class="promo" id="anuncio"><div class="wrap"><span class="msg" id="anuncioFila"></span><span class="pill-abierto" id="pillAbierto" hidden></span></div></div>
 
   <header class="site">
     <div class="wrap hrow">
@@ -289,6 +290,7 @@
         <form class="datos" id="datosPedido" novalidate hidden>
           <h3>Sus datos</h3>
           <label>Su nombre<input type="text" id="cNombre" autocomplete="name"></label>
+          <label>Su teléfono (opcional)<input type="tel" id="cTel" autocomplete="tel" inputmode="tel" placeholder="Ej.: 8888-8888"></label>
           <fieldset>
             <legend>¿Cómo lo quiere?</legend>
             <label><input type="radio" name="entrega" value="retiro" checked> Retiro en la tienda</label>
@@ -298,6 +300,7 @@
           <label>Notas (opcional)<textarea id="cNotas" rows="2" placeholder="Ej.: pasar después de las 2 pm"></textarea></label>
         </form>
         <p class="error" id="cError" role="alert" hidden></p>
+        <p class="aviso-pausa" id="pausaAviso" role="status" hidden></p>
       </div>
       <div class="cajon-pie">
         <div class="total-fila"><span>Total</span><span>₡<span id="total2">0</span></span></div>
@@ -334,7 +337,7 @@
   <script src="negocio.js"></script>
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-    import { getFirestore, collection, onSnapshot }
+    import { getFirestore, collection, onSnapshot, doc, addDoc }
       from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
     const db = getFirestore(initializeApp(window.firebaseConfig));
@@ -384,6 +387,49 @@
       return String(t).replace(/\{(\w+)\}/g, function (m, k) { return k in TOK ? (html ? esc(TOK[k]) : TOK[k]) : m; });
     }
 
+    /* ========== CONFIGURACIÓN DEL ADMIN, HORARIO Y PEDIDOS GUARDADOS ========== */
+    let config = {};
+    function minutos(hhmm) { const a = String(hhmm || "0:0").split(":"); return Number(a[0]) * 60 + Number(a[1] || 0); }
+    function horaBonita(hhmm) {
+      const m = minutos(hhmm), h = Math.floor(m / 60) % 24, mm = m % 60;
+      return (h % 12 || 12) + (mm ? ":" + String(mm).padStart(2, "0") : "") + (h < 12 ? " am" : " pm");
+    }
+    function estadoTienda() {
+      const g = N.horarioGoogle;
+      if (!g || !g.abre || !g.cierra || !Array.isArray(g.dias)) return null;
+      let partes;
+      try {
+        partes = new Intl.DateTimeFormat("en-US", { timeZone: "America/Costa_Rica", weekday: "long", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(new Date());
+      } catch (e) { return null; }
+      const v = {}; partes.forEach(function (x) { v[x.type] = x.value; });
+      const ahora = (Number(v.hour) % 24) * 60 + Number(v.minute);
+      const abierto = g.dias.indexOf(v.weekday) >= 0 && ahora >= minutos(g.abre) && ahora < minutos(g.cierra);
+      return abierto ? { abierto: true, texto: "Abierto hasta las " + horaBonita(g.cierra) } : { abierto: false, texto: "Cerrado ahora · abrimos " + horaBonita(g.abre) };
+    }
+    function pintarEstadoTienda() {
+      const e = estadoTienda();
+      const el = $("pillAbierto");
+      if (!el) return;
+      el.hidden = !e;
+      if (!e) return;
+      el.className = "pill-abierto " + (e.abierto ? "si" : "no");
+      el.textContent = e.texto;
+    }
+    function pintarPausa() {
+      const pausa = !!config.pedidosPausados;
+      const a = $("pausaAviso");
+      a.hidden = !pausa;
+      a.textContent = pausa ? (config.mensajePausa || "Por ahora no estamos recibiendo pedidos por la página. Escríbanos por WhatsApp y con gusto le atendemos.") : "";
+      $("pedir").disabled = pausa;
+    }
+    function codigoPedido() {
+      return "CYM-" + Date.now().toString(36).toUpperCase().slice(-4) + Math.random().toString(36).toUpperCase().slice(2, 4);
+    }
+    function guardarPedido(datos) {
+      // Se guarda para que el administrador lo vea en su panel. Si falla, el pedido por WhatsApp sigue funcionando.
+      try { addDoc(collection(db, "pedidos"), datos).catch(function () {}); } catch (e) {}
+    }
+
     /* ========== ESTADO ========== */
     let productos = [];
     let porId = new Map();
@@ -394,7 +440,7 @@
     let favoritos = leer("cym_favs", []); if (!Array.isArray(favoritos)) favoritos = [];
     let vistos = leer("cym_vistos", []); if (!Array.isArray(vistos)) vistos = [];
     let recientes = leer("cym_busquedas", []); if (!Array.isArray(recientes)) recientes = [];
-    let cliente = Object.assign({ nombre: "", entrega: "retiro", direccion: "" }, leer("cym_cliente", {}));
+    let cliente = Object.assign({ nombre: "", telefono: "", entrega: "retiro", direccion: "" }, leer("cym_cliente", {}));
     if (cliente.entrega !== "envio") cliente.entrega = "retiro";
     let fichaId = null;
     let fichaCant = 1;
@@ -480,6 +526,7 @@
     function pintarFijas() {
       // Barra de anuncio (cambia de mensaje cada pocos segundos)
       anuncios = N.anuncios.map(function (t) { return plantilla(t); });
+      if (config.avisoActivo && config.aviso) anuncios.unshift("📢 " + String(config.aviso));
       $("anuncio").hidden = !anuncios.length;
       rotarAnuncio();
       // Beneficios
@@ -1449,11 +1496,13 @@
 
     // Datos del cliente (se recuerdan para el próximo pedido)
     $("cNombre").value = cliente.nombre;
+    $("cTel").value = cliente.telefono || "";
     $("cDir").value = cliente.direccion;
     document.querySelector('input[name="entrega"][value="' + cliente.entrega + '"]').checked = true;
     $("cDirFila").hidden = cliente.entrega !== "envio";
     $("datosPedido").addEventListener("input", function (e) {
       cliente.nombre = $("cNombre").value;
+      cliente.telefono = $("cTel").value;
       cliente.direccion = $("cDir").value;
       guardar("cym_cliente", cliente);
       e.target.removeAttribute("aria-invalid");
@@ -1480,17 +1529,30 @@
       const dir = $("cDir").value.trim();
       if (!nombre) { errorPedido("Escriba su nombre para que sepamos a quién atender.", $("cNombre")); return; }
       if (envio && !dir) { errorPedido("Escriba la dirección o señas para el envío.", $("cDir")); return; }
+      if (config.pedidosPausados) { pintarPausa(); errorPedido($("pausaAviso").textContent); return; }
       const total = totalesCarrito().total;
-      let texto = "Hola, soy " + nombre + ". Quiero hacer este pedido en " + N.nombre + ":\n";
+      const tel = $("cTel").value.trim();
+      const cod = codigoPedido();
+      let texto = "Hola, soy " + nombre + ". Quiero hacer este pedido en " + N.nombre + " (pedido " + cod + "):\n";
       ls.forEach(function (l) {
         texto += "- " + l.c + " x " + l.p.nombre + (l.p.codigo ? " (Cód. " + l.p.codigo + ")" : "") + ": ₡" + colones(precioDe(l.p) * l.c) + "\n";
       });
       texto += "Total: ₡" + colones(total) + " (" + TOK.iva + ")\n";
       texto += envio ? "Entrega: envío a domicilio" + (N.envioGratisDesde && total >= N.envioGratisDesde ? " (envío gratis)" : "") + "\nDirección: " + dir + "\n" : "Entrega: retiro en la tienda\n";
       const notas = $("cNotas").value.trim();
+      if (tel) texto += "Mi teléfono: " + tel + "\n";
       if (notas) texto += "Notas: " + notas + "\n";
+      guardarPedido({
+        codigo: cod, nombre: nombre.slice(0, 80), telefono: tel.slice(0, 30), entrega: envio ? "envio" : "retiro",
+        direccion: envio ? dir.slice(0, 200) : "", notas: notas.slice(0, 300), total: total, iva: N.ivaIncluido ? "incluido" : "mas",
+        items: ls.slice(0, 80).map(function (l) {
+          return { id: String(l.id), n: String(l.p.nombre).slice(0, 120), c: String(l.p.codigo || "").slice(0, 40), q: l.c, pu: precioDe(l.p) };
+        }),
+        estado: "nuevo", origen: "web", creado: Date.now()
+      });
       guardar("cym_ultimo", { fecha: Date.now(), items: ls.map(function (l) { return [l.id, l.c]; }) });
       window.open(wa(texto), "_blank", "noopener");
+      avisar("Pedido " + cod + " enviado. Le confirmamos por WhatsApp.", "Vaciar pedido", function () { carrito = {}; mostrar(); });
     }
     $("pedir").addEventListener("click", pedir);
     $("copiarPedido").addEventListener("click", function () {
@@ -1500,6 +1562,26 @@
       } else { avisar("No se pudo copiar el enlace"); }
     });
     $("datosPedido").addEventListener("submit", function (e) { e.preventDefault(); pedir(); });
+
+    onSnapshot(doc(db, "config", "sitio"), function (s2) {
+      config = s2.exists() ? s2.data() : {};
+      pintarFijas();
+      pintarPausa();
+    }, function () {});
+    pintarEstadoTienda();
+    setInterval(pintarEstadoTienda, 60000);
+
+    // Barra fina de avance al bajar por la página
+    (function () {
+      const b = $("avanceLectura");
+      if (!b) return;
+      function act() {
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        b.style.transform = "scaleX(" + (h > 0 ? Math.min(1, window.scrollY / h) : 0) + ")";
+      }
+      window.addEventListener("scroll", act, { passive: true });
+      act();
+    })();
 
     /* ========== FORMULARIO DE CONTACTO Y ENLACES VARIOS ========== */
     document.addEventListener("submit", function (e) {
