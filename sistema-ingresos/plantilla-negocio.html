@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title id="t"></title><meta id="d" name="description" content="">
+<style>
+:root{--c:#1D4ED8;--ink:#14202b;--soft:#f2f6fc}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);line-height:1.5}
+.hero{background:var(--c);color:#fff;padding:44px 20px;text-align:center}.hero h1{margin:0 0 8px;font-size:clamp(26px,6vw,40px)}.hero p{margin:0 auto 18px;max-width:560px;font-size:18px;opacity:.95}
+.btn{display:inline-block;background:#fff;color:var(--c);padding:13px 22px;border-radius:999px;font-weight:800;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:24px 16px}h2{font-size:20px;margin:26px 0 10px}
+.lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}.lista div{background:var(--soft);border-radius:12px;padding:14px}
+footer{background:var(--soft);text-align:center;padding:20px;font-size:13px;color:#52606d}
+.flot{position:fixed;right:14px;bottom:14px;background:#16a34a;color:#fff;padding:13px 18px;border-radius:999px;font-weight:800;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+</style></head><body>
+<section class="hero"><h1 id="nombre"></h1><p id="lema"></p><a class="btn" id="wa1" target="_blank" rel="noopener">Escríbanos por WhatsApp</a></section>
+<main>
+ <h2>Lo que ofrecemos</h2><div class="lista" id="serv"></div>
+ <h2>Horario</h2><p id="horario"></p>
+ <h2>Dónde estamos</h2><p id="dir"></p><p><a id="mapa" target="_blank" rel="noopener">Ver en el mapa</a></p>
+</main>
+<footer id="pie"></footer>
+<a class="flot" id="wa2" target="_blank" rel="noopener">WhatsApp</a>
+<script>
+/* ===== DATOS DEL NEGOCIO (edite solo esto) ===== */
+var NEGOCIO={
+ nombre:"Ferretería Ejemplo",
+ lema:"Todo para su obra y su hogar, con atención de siempre.",
+ whatsapp:"506XXXXXXXX",
+ servicios:["Materiales de construcción","Herramientas","Pinturas","Plomería y electricidad"],
+ horario:"Lunes a sábado, 7:30 a. m. a 5:30 p. m.",
+ direccion:"Dirección del negocio, cantón, provincia",
+ mapa:"https://www.google.com/maps/search/?api=1&query=Ferreter%C3%ADa+Ejemplo"
+};
+/* =============================================== */
+(function(){var $=function(i){return document.getElementById(i)},N=NEGOCIO;
+ var link="https://wa.me/"+N.whatsapp+"?text="+encodeURIComponent("Hola, vi su página y quisiera consultar.");
+ document.title=N.nombre;$("d").content=N.lema;$("nombre").textContent=N.nombre;$("lema").textContent=N.lema;
+ $("wa1").href=link;$("wa2").href=link;$("horario").textContent=N.horario;$("dir").textContent=N.direccion;$("mapa").href=N.mapa;
+ $("pie").textContent="© "+new Date().getFullYear()+" "+N.nombre;
+ N.servicios.forEach(function(s){var d=document.createElement("div");d.textContent=s;$("serv").appendChild(d)});
+})();
+</script></body></html>

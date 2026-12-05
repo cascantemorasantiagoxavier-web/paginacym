@@ -68,6 +68,8 @@ T=[
  ("Construir PedidoZap (plantilla de pedidos)","Hecho","Media","Desarrollador"),
  ("Crear archivos del Kit Ferretero (CSV)","Hecho","Media","Desarrollador"),
  ("Panel de control con registro de ingresos y gastos","Hecho","Alta","Analista financiero"),
+ ("Herramienta de prospección (mensaje y seguimiento) y plantilla de sitio para negocios locales","Hecho","Alta","Desarrollador"),
+ ("Buscar negocios sin sitio web en Google Maps y enviar los mensajes (10 por día)","Pendiente de autorización","Alta","Usted"),
  ("Publicar las herramientas en una dirección pública","Pendiente de autorización","Alta","Usted"),
  ("Crear cuenta de venta (Gumroad o Polar) y fijar precios","Pendiente de autorización","Alta","Usted"),
  ("Guardar la tienda Shopify en una cuenta y elegir proveedor","Pendiente de autorización","Media","Usted"),
@@ -84,6 +86,7 @@ P=[
  ("La tienda Shopify es una vista previa: hay que guardarla en una cuenta, y las políticas no se pudieron guardar por falta de permiso.","Bloqueo"),
  ("Los productos de la tienda Shopify son de muestra, no hay proveedor.","Bloqueo"),
  ("No se pudo crear un repositorio nuevo en GitHub (permiso denegado); todo está en la carpeta sistema-ingresos.","Aviso"),
+ ("No tengo WhatsApp ni correo conectados: los mensajes a negocios los envía usted con un toque desde prospeccion.html.","Bloqueo"),
  ("Las cifras de ingreso son estimaciones cualitativas. Ningún ingreso está comprobado.","Aviso"),
 ]
 datos=dict(generado="2026-12-05",

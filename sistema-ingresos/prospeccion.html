@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Prospección · Sitios web para negocios locales</title>
+<style>
+:root{--c:#1D4ED8;--ink:#12202b;--line:#d6dfec}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#f5f8fc;font-size:14px}
+header{background:var(--c);color:#fff;padding:16px 18px}h1{margin:0;font-size:20px}header p{margin:4px 0 0;opacity:.92}
+main{max-width:1000px;margin:0 auto;padding:14px}.caja{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+h2{margin:0 0 8px;font-size:15px}label{display:block;font-size:12px;font-weight:600;margin:8px 0 3px;color:#42525c}
+input,select,textarea{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}textarea{min-height:150px}
+.fila{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.btn{background:var(--c);color:#fff;border:0;border-radius:8px;padding:9px 13px;font:inherit;font-weight:700;cursor:pointer}.btn.g{background:#eef2f9;color:var(--ink);border:1px solid var(--line)}.btn:disabled{opacity:.45;cursor:not-allowed}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:7px;border-bottom:1px solid var(--line);vertical-align:middle}th{font-size:12px;color:#42525c}
+.pasos li{margin:4px 0}.embudo{display:flex;gap:8px;flex-wrap:wrap}.embudo div{background:#eef2f9;border-radius:10px;padding:8px 12px}.embudo b{display:block;font-size:20px}
+.aviso{background:#fff7e6;border:1px solid #e3b95a;border-radius:10px;padding:10px;margin-bottom:12px}
+</style></head><body>
+<header><h1>Prospección de sitios web para negocios locales</h1><p>Usted agrega el negocio; la herramienta arma el mensaje y abre WhatsApp. Cada mensaje lo envía usted con un toque.</p></header>
+<main>
+<div class="aviso"><b>Reglas para no hacer spam:</b> escriba solo a negocios con un número público de contacto comercial, máximo unos 10 por día, un solo mensaje por negocio, y nunca vuelva a escribir a quien diga que no. Los datos de personas están protegidos por la Ley 8968.</div>
+<section class="caja"><h2>1. Cómo encontrar negocios sin sitio web</h2>
+<ol class="pasos"><li>En Google Maps busque, por ejemplo, «ferretería en Heredia» o «soda en Alajuela».</li><li>Abra la ficha: si no tiene botón <b>«Sitio web»</b> (solo teléfono o Facebook), es un buen prospecto.</li><li>Anote nombre, rubro y el teléfono que aparece en la ficha como contacto del negocio.</li></ol></section>
+<section class="caja"><h2>2. Su mensaje</h2>
+<div class="fila"><div><label>Su nombre</label><input id="yo" placeholder="Su nombre"></div><div><label>Precio o rango (opcional)</label><input id="precio" placeholder="Ej.: desde ₡XX.000 (usted lo fija)"></div></div>
+<label>Texto (use {negocio}, {rubro}, {yo}, {precio})</label>
+<textarea id="msg">Hola, buenas. Soy {yo}. Vi que {negocio} aparece en internet pero no encontré un sitio web propio.
+Hago páginas sencillas para negocios como el suyo ({rubro}): con sus productos o servicios, horario, ubicación y botón de WhatsApp.
+Puedo prepararle una muestra de cómo quedaría para {negocio}, sin compromiso.{precio}
+¿Le interesaría verla? Si no, solo dígamelo y no le escribo más.</textarea></section>
+<section class="caja"><h2>3. Negocios</h2>
+<form id="f" class="fila"><div><label>Negocio</label><input id="n" required></div><div><label>Rubro</label><input id="r" placeholder="ferretería, soda…" required></div><div><label>WhatsApp (506XXXXXXXX)</label><input id="t" inputmode="numeric" pattern="[0-9]{8,12}" required></div><div><label>Nota</label><input id="o"></div><div style="align-self:end"><button class="btn" type="submit">Agregar</button></div></form></section>
+<section class="caja"><h2>4. Seguimiento</h2><div class="embudo" id="emb"></div>
+<table><thead><tr><th>Negocio</th><th>Rubro</th><th>Estado</th><th></th></tr></thead><tbody id="tb"></tbody></table><p id="vacio">Todavía no hay negocios. Agregue el primero arriba.</p>
+<div style="margin-top:10px"><button class="btn g" id="csv" type="button">Descargar CSV</button></div></section>
+</main>
+<script>
+(function(){
+ var $=function(i){return document.getElementById(i)},KEY="prospeccion.v1",E=["Pendiente","Contactado","Respondió","Interesado","Cliente","No interesado"];
+ function L(){try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return[]}}function S(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+ function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+ function msg(p){return $("msg").value.replace(/\{negocio\}/g,p.n).replace(/\{rubro\}/g,p.r).replace(/\{yo\}/g,$("yo").value||"[su nombre]").replace(/\{precio\}/g,$("precio").value?"\nPrecio: "+$("precio").value+".":"")}
+ function pintar(){
+  var a=L();$("vacio").hidden=a.length>0;
+  $("emb").innerHTML=E.map(function(e){return "<div><b>"+a.filter(function(p){return p.e===e}).length+"</b>"+e+"</div>"}).join("");
+  $("tb").innerHTML=a.map(function(p){var no=p.e==="No interesado";
+   return "<tr><td><b>"+esc(p.n)+"</b><br><small>"+esc(p.o)+"</small></td><td>"+esc(p.r)+'</td><td><select data-e="'+p.id+'">'+E.map(function(e){return '<option'+(e===p.e?" selected":"")+">"+e+"</option>"}).join("")+"</select></td>"+
+   '<td><button class="btn" data-w="'+p.id+'"'+(no||p.e!=="Pendiente"?" disabled":"")+'>Abrir WhatsApp</button> <button class="btn g" data-x="'+p.id+'" aria-label="Borrar">✕</button></td></tr>'}).join("");
+ }
+ $("f").onsubmit=function(e){e.preventDefault();var a=L();a.push({id:Date.now(),n:$("n").value.trim(),r:$("r").value.trim(),t:$("t").value.replace(/\D/g,""),o:$("o").value,e:"Pendiente"});S(a);$("f").reset();pintar()};
+ $("tb").onclick=function(e){var w=e.target.closest("[data-w]"),x=e.target.closest("[data-x]"),a=L();
+  if(w){var p=a.filter(function(q){return String(q.id)===w.dataset.w})[0];window.open("https://wa.me/"+p.t+"?text="+encodeURIComponent(msg(p)),"_blank","noopener");p.e="Contactado";S(a);pintar()}
+  if(x){S(a.filter(function(q){return String(q.id)!==x.dataset.x}));pintar()}};
+ $("tb").onchange=function(e){var s=e.target.closest("[data-e]");if(!s)return;var a=L();a.forEach(function(p){if(String(p.id)===s.dataset.e)p.e=s.value});S(a);pintar()};
+ $("csv").onclick=function(){var c="negocio,rubro,telefono,estado,nota\n"+L().map(function(p){return [p.n,p.r,p.t,p.e,p.o].map(function(v){return '"'+String(v).replace(/"/g,'""')+'"'}).join(",")}).join("\n");var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([c],{type:"text/csv"}));a.download="prospectos.csv";a.click()};
+ pintar();
+})();
+</script></body></html>

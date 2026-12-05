@@ -28,6 +28,10 @@
   "tipo": "Aviso"
  },
  {
+  "texto": "No tengo WhatsApp ni correo conectados: los mensajes a negocios los envía usted con un toque desde prospeccion.html.",
+  "tipo": "Bloqueo"
+ },
+ {
   "texto": "Las cifras de ingreso son estimaciones cualitativas. Ningún ingreso está comprobado.",
   "tipo": "Aviso"
  }

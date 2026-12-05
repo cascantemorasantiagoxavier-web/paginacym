@@ -42,6 +42,18 @@
   "responsable": "Analista financiero"
  },
  {
+  "tarea": "Herramienta de prospección (mensaje y seguimiento) y plantilla de sitio para negocios locales",
+  "estado": "Hecho",
+  "prioridad": "Alta",
+  "responsable": "Desarrollador"
+ },
+ {
+  "tarea": "Buscar negocios sin sitio web en Google Maps y enviar los mensajes (10 por día)",
+  "estado": "Pendiente de autorización",
+  "prioridad": "Alta",
+  "responsable": "Usted"
+ },
+ {
   "tarea": "Publicar las herramientas en una dirección pública",
   "estado": "Pendiente de autorización",
   "prioridad": "Alta",

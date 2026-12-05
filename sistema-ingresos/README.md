@@ -4,7 +4,8 @@ Carpeta independiente de la tienda de C y M (no modifica ningún archivo de la t
 
 ## Cómo abrirlo
 Abra `index.html` en el navegador (funciona sin servidor). Las herramientas son archivos sueltos:
-`cotizador.html`, `calculadora-precios.html`, `pedidos-whatsapp.html`.
+`cotizador.html`, `calculadora-precios.html`, `pedidos-whatsapp.html`,
+`prospeccion.html` (armar y seguir mensajes a negocios sin web) y `plantilla-negocio.html` (sitio de muestra editable).
 
 ## Qué hay (y qué no)
 - **Hecho:** investigación y puntaje de 50 oportunidades, selección de 10 negocios, panel de control,
