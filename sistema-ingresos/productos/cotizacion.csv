@@ -1,0 +1,2 @@
+numero,fecha,cliente,descripcion,cantidad,precio_unitario,iva_porcentaje,total,estado
+COT-001,2026-01-01,Cliente ejemplo,Ejemplo,1,0,13,0,Pendiente

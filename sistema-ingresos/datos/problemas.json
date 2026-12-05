@@ -1,0 +1,34 @@
+[
+ {
+  "texto": "Stripe no está disponible en Costa Rica (según una guía de terceros). Se usan Polar, Gumroad o PayPal. Confirmar en cada sitio.",
+  "tipo": "Aviso"
+ },
+ {
+  "texto": "Lemon Squeezy cerró a vendedores nuevos según una fuente; no se usa.",
+  "tipo": "Aviso"
+ },
+ {
+  "texto": "YouTube no monetiza videos masivos y repetitivos; el canal automatizado tiene prioridad baja.",
+  "tipo": "Aviso"
+ },
+ {
+  "texto": "El conector de YouTube necesita reconectarse; sin él no hay estadísticas del canal.",
+  "tipo": "Bloqueo"
+ },
+ {
+  "texto": "La tienda Shopify es una vista previa: hay que guardarla en una cuenta, y las políticas no se pudieron guardar por falta de permiso.",
+  "tipo": "Bloqueo"
+ },
+ {
+  "texto": "Los productos de la tienda Shopify son de muestra, no hay proveedor.",
+  "tipo": "Bloqueo"
+ },
+ {
+  "texto": "No se pudo crear un repositorio nuevo en GitHub (permiso denegado); todo está en la carpeta sistema-ingresos.",
+  "tipo": "Aviso"
+ },
+ {
+  "texto": "Las cifras de ingreso son estimaciones cualitativas. Ningún ingreso está comprobado.",
+  "tipo": "Aviso"
+ }
+]

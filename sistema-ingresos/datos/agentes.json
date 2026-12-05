@@ -1,0 +1,42 @@
+[
+ {
+  "rol": "Investigador de oportunidades",
+  "resp": "Mantener y actualizar las 50 oportunidades con fuentes.",
+  "estado": "Activo"
+ },
+ {
+  "rol": "Analista de negocios",
+  "resp": "Puntuar, clasificar y elegir los 10 negocios.",
+  "estado": "Activo"
+ },
+ {
+  "rol": "Desarrollador web",
+  "resp": "Construir herramientas y páginas funcionales.",
+  "estado": "Activo"
+ },
+ {
+  "rol": "Diseñador",
+  "resp": "Identidad visual de cada proyecto.",
+  "estado": "Parcial (colores y lema)"
+ },
+ {
+  "rol": "Especialista en marketing",
+  "resp": "Anuncios y publicaciones; requiere cuentas y autorización.",
+  "estado": "Preparando"
+ },
+ {
+  "rol": "Gestor de redes sociales",
+  "resp": "Calendario de publicaciones; no publica sin autorización.",
+  "estado": "En espera"
+ },
+ {
+  "rol": "Analista financiero",
+  "resp": "Registro de ingresos y gastos reales (sin cifras inventadas).",
+  "estado": "Activo"
+ },
+ {
+  "rol": "Responsable de automatizaciones",
+  "resp": "Tareas programadas y flujos; solo con autorización.",
+  "estado": "En espera"
+ }
+]

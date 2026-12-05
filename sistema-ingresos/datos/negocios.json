@@ -1,0 +1,196 @@
+[
+ {
+  "op": 38,
+  "proyecto": "CotiRápido",
+  "lema": "Cotizaciones claras en 2 minutos",
+  "color": "#0F766E",
+  "estrategia": "Herramienta gratuita en el navegador para ferreterías, talleres y servicios. Se atrae tráfico con la herramienta gratis y se vende una versión con plantillas por rubro y exportación avanzada.",
+  "estado": "Construido (herramienta funcional, sin publicar)",
+  "activos": [
+   "cotizador.html"
+  ],
+  "siguiente": [
+   "Publicar en una dirección pública (requiere autorización para dominio/hosting)",
+   "Crear plantillas por rubro (ferretería, taller, eléctrica)",
+   "Medir uso con analítica (requiere cuenta)"
+  ],
+  "autorizacion": [
+   "Dominio o hosting público",
+   "Cuenta de analítica"
+  ],
+  "id": 1
+ },
+ {
+  "op": 21,
+  "proyecto": "Directorio Pyme CR",
+  "lema": "Negocios locales verificados",
+  "color": "#1D4ED8",
+  "estrategia": "Directorio por rubro y zona. Se llena con datos que los negocios entreguen voluntariamente; se cobra por destacar un negocio.",
+  "estado": "Planificado",
+  "activos": [],
+  "siguiente": [
+   "Definir 1 rubro y 1 zona piloto",
+   "Formulario de alta con consentimiento de datos (Ley 8968)",
+   "Página de listado estática"
+  ],
+  "autorizacion": [
+   "Contactar negocios",
+   "Dominio"
+  ],
+  "id": 2
+ },
+ {
+  "op": 43,
+  "proyecto": "Correos que Venden",
+  "lema": "Secuencias de correo para pymes",
+  "color": "#B45309",
+  "estrategia": "Servicio por proyecto: se escribe y configura una secuencia de bienvenida y seguimiento. Debe cumplir normas anti-spam.",
+  "estado": "Planificado",
+  "activos": [],
+  "siguiente": [
+   "Plantilla de secuencia de 5 correos",
+   "Oferta con alcance y precio claros",
+   "Primer cliente piloto"
+  ],
+  "autorizacion": [
+   "Contactar clientes",
+   "Cuenta de plataforma de correo"
+  ],
+  "id": 3
+ },
+ {
+  "op": 8,
+  "proyecto": "Kit Ferretero",
+  "lema": "Hojas listas para ordenar su negocio",
+  "color": "#7C3AED",
+  "estrategia": "Paquete de hojas de cálculo (inventario, cotización, control de gastos) vendido una sola vez. Primer producto: archivos CSV/Excel de inventario y gastos.",
+  "estado": "Archivos creados (sin publicar)",
+  "activos": [
+   "productos/inventario.csv",
+   "productos/gastos.csv",
+   "productos/cotizacion.csv"
+  ],
+  "siguiente": [
+   "Convertir a Excel/Google Sheets con fórmulas",
+   "Redactar la página del producto",
+   "Subir a Gumroad o Polar"
+  ],
+  "autorizacion": [
+   "Crear cuenta de venta",
+   "Fijar precio"
+  ],
+  "id": 4
+ },
+ {
+  "op": 9,
+  "proyecto": "Cotice sin Perder",
+  "lema": "Guía corta para cotizar con margen",
+  "color": "#BE123C",
+  "estrategia": "Guía de 20-30 páginas para pequeños comercios, acompañando a CotiRápido y Kit Ferretero (venta cruzada).",
+  "estado": "Planificado",
+  "activos": [],
+  "siguiente": [
+   "Esquema de capítulos",
+   "Redacción con ejemplos reales y revisión humana",
+   "Portada y publicación"
+  ],
+  "autorizacion": [
+   "Cuenta de venta"
+  ],
+  "id": 5
+ },
+ {
+  "op": 35,
+  "proyecto": "Caja de Herramientas Pyme",
+  "lema": "Utilidades gratis para su negocio",
+  "color": "#0369A1",
+  "estrategia": "Utilidades pequeñas y gratuitas que atraen búsquedas: calculadora de precio con margen e IVA, y otras. Dirigen tráfico a CotiRápido y al Kit.",
+  "estado": "Construido (1 utilidad funcional, sin publicar)",
+  "activos": [
+   "calculadora-precios.html"
+  ],
+  "siguiente": [
+   "Añadir 4 utilidades más (conversor de unidades, calculadora de planilla)",
+   "Páginas optimizadas para búsqueda",
+   "Publicar"
+  ],
+  "autorizacion": [
+   "Dominio o hosting público"
+  ],
+  "id": 6
+ },
+ {
+  "op": 48,
+  "proyecto": "PedidoZap",
+  "lema": "Menú digital con pedido por WhatsApp",
+  "color": "#15803D",
+  "estrategia": "Plantilla de menú que arma el pedido y lo envía por WhatsApp; el pago se coordina por SINPE Móvil. Se instala por una tarifa única más mantenimiento.",
+  "estado": "Construido (plantilla funcional, sin publicar)",
+  "activos": [
+   "pedidos-whatsapp.html"
+  ],
+  "siguiente": [
+   "Probar con un local piloto",
+   "Versión con varios idiomas",
+   "Publicar demo"
+  ],
+  "autorizacion": [
+   "Contactar negocios",
+   "Número de WhatsApp del negocio"
+  ],
+  "id": 7
+ },
+ {
+  "op": 3,
+  "proyecto": "Brújula Digital",
+  "lema": "Reseñas honestas de herramientas",
+  "color": "#C2410C",
+  "estrategia": "Reseñas comparativas de herramientas para pymes, con enlaces de afiliado declarados. Se empieza sin dinero, pero el tráfico tarda meses.",
+  "estado": "Planificado",
+  "activos": [],
+  "siguiente": [
+   "Lista de programas que acepten Costa Rica",
+   "5 reseñas con prueba real",
+   "Declarar los enlaces de afiliado"
+  ],
+  "autorizacion": [
+   "Registrarse en programas"
+  ],
+  "id": 8
+ },
+ {
+  "op": 20,
+  "proyecto": "Pyme al Día CR",
+  "lema": "Lo que cambia para su negocio, en 5 minutos",
+  "color": "#334155",
+  "estrategia": "Boletín quincenal sobre cambios y herramientas para pymes costarricenses (por ejemplo factura electrónica 4.4). Contenido verificado, sin asesoría fiscal.",
+  "estado": "Planificado",
+  "activos": [],
+  "siguiente": [
+   "Primer número de muestra",
+   "Página de suscripción",
+   "Calendario de 8 números"
+  ],
+  "autorizacion": [
+   "Cuenta de plataforma de boletín"
+  ],
+  "id": 9
+ },
+ {
+  "op": 29,
+  "proyecto": "Estampa Pura Vida",
+  "lema": "Diseños propios, sin inventario",
+  "color": "#0E7490",
+  "estrategia": "Diseños originales impresos bajo demanda. Margen bajo y mucha competencia: es el de menor prioridad.",
+  "estado": "Planificado (baja prioridad)",
+  "activos": [],
+  "siguiente": [
+   "Diez diseños originales",
+   "Verificar país de pago de la plataforma"
+  ],
+  "autorizacion": [
+   "Cuenta en Etsy/Printify"
+  ],
+  "id": 10
+ }
+]

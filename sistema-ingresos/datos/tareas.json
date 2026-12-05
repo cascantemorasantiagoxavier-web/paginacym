@@ -1,0 +1,86 @@
+[
+ {
+  "tarea": "Investigar 50 oportunidades",
+  "estado": "Hecho",
+  "prioridad": "Alta",
+  "responsable": "Investigador"
+ },
+ {
+  "tarea": "Puntuar y elegir los 10 mejores (máx. 2 por categoría)",
+  "estado": "Hecho",
+  "prioridad": "Alta",
+  "responsable": "Analista"
+ },
+ {
+  "tarea": "Construir CotiRápido (cotizador)",
+  "estado": "Hecho",
+  "prioridad": "Alta",
+  "responsable": "Desarrollador"
+ },
+ {
+  "tarea": "Construir Caja de Herramientas: calculadora de precios",
+  "estado": "Hecho",
+  "prioridad": "Media",
+  "responsable": "Desarrollador"
+ },
+ {
+  "tarea": "Construir PedidoZap (plantilla de pedidos)",
+  "estado": "Hecho",
+  "prioridad": "Media",
+  "responsable": "Desarrollador"
+ },
+ {
+  "tarea": "Crear archivos del Kit Ferretero (CSV)",
+  "estado": "Hecho",
+  "prioridad": "Media",
+  "responsable": "Desarrollador"
+ },
+ {
+  "tarea": "Panel de control con registro de ingresos y gastos",
+  "estado": "Hecho",
+  "prioridad": "Alta",
+  "responsable": "Analista financiero"
+ },
+ {
+  "tarea": "Publicar las herramientas en una dirección pública",
+  "estado": "Pendiente de autorización",
+  "prioridad": "Alta",
+  "responsable": "Usted"
+ },
+ {
+  "tarea": "Crear cuenta de venta (Gumroad o Polar) y fijar precios",
+  "estado": "Pendiente de autorización",
+  "prioridad": "Alta",
+  "responsable": "Usted"
+ },
+ {
+  "tarea": "Guardar la tienda Shopify en una cuenta y elegir proveedor",
+  "estado": "Pendiente de autorización",
+  "prioridad": "Media",
+  "responsable": "Usted"
+ },
+ {
+  "tarea": "Conectar analítica para medir visitas y conversiones",
+  "estado": "Pendiente de autorización",
+  "prioridad": "Media",
+  "responsable": "Usted"
+ },
+ {
+  "tarea": "Escribir guía 'Cotice sin Perder'",
+  "estado": "Pendiente",
+  "prioridad": "Media",
+  "responsable": "Investigador"
+ },
+ {
+  "tarea": "Directorio Pyme CR: rubro y zona piloto",
+  "estado": "Pendiente",
+  "prioridad": "Media",
+  "responsable": "Desarrollador"
+ },
+ {
+  "tarea": "Primer número de Pyme al Día CR",
+  "estado": "Pendiente",
+  "prioridad": "Baja",
+  "responsable": "Marketing"
+ }
+]

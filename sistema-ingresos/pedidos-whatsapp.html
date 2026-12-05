@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PedidoZap · Menú digital con pedido por WhatsApp (plantilla)</title>
+<style>
+:root{--c:#15803D;--ink:#14201a;--line:#d7e6dc}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#f5faf6;padding-bottom:90px}
+header{background:var(--c);color:#fff;padding:18px 16px}h1{margin:0;font-size:21px}header p{margin:4px 0 0;font-size:14px}
+main{max-width:640px;margin:0 auto;padding:14px}h2{font-size:15px;text-transform:uppercase;letter-spacing:.04em;color:#3b5a46;margin:18px 0 8px}
+.it{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.it .i{flex:1}.it b{display:block}.it small{color:#5b6f62}
+.q{display:flex;align-items:center;gap:8px}.q button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:18px;cursor:pointer}
+.barra{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.barra button{background:var(--c);color:#fff;border:0;border-radius:10px;padding:12px 16px;font:inherit;font-weight:700;cursor:pointer}
+.barra button:disabled{background:#9db8a7;cursor:not-allowed}
+input{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit;margin-top:6px}
+.cfg{background:#fff7e6;border:1px dashed #d9a441;border-radius:10px;padding:10px;font-size:13px;margin-bottom:12px}
+</style></head><body>
+<header><h1 id="nombre"></h1><p id="lema"></p></header>
+<main>
+ <div class="cfg" id="cfg" hidden><b>Plantilla:</b> edite la sección CONFIGURACIÓN al inicio del script (nombre, número de WhatsApp y menú). Mientras el número diga «506XXXXXXXX», el botón no enviará pedidos.</div>
+ <div id="menu"></div>
+ <h2>Sus datos</h2>
+ <input id="cliente" placeholder="Su nombre"><input id="nota" placeholder="Dirección o indicaciones (opcional)">
+</main>
+<div class="barra"><div><div id="cant">0 ítems</div><b id="total">₡0</b></div><button id="enviar" type="button" disabled>Enviar pedido por WhatsApp</button></div>
+<script>
+/* ===== CONFIGURACIÓN (edite solo esta parte) ===== */
+var NEGOCIO={
+  nombre:"Soda Ejemplo",
+  lema:"Pida aquí y recoja caliente",
+  whatsapp:"506XXXXXXXX",          // código de país + número, sin guiones ni +
+  sinpe:"Pago por SINPE Móvil al coordinar",
+  moneda:"₡"
+};
+var MENU=[
+  {cat:"Platos",items:[{n:"Casado con pollo",p:3500},{n:"Gallo pinto con huevo",p:2500}]},
+  {cat:"Bebidas",items:[{n:"Fresco natural",p:1200},{n:"Café",p:900}]}
+];
+/* ================================================= */
+(function(){
+ var $=function(i){return document.getElementById(i)},cart={};
+ function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+ function fmt(n){return NEGOCIO.moneda+n.toLocaleString("es-CR")}
+ $("nombre").textContent=NEGOCIO.nombre;$("lema").textContent=NEGOCIO.lema;
+ var demo=/X/.test(NEGOCIO.whatsapp);$("cfg").hidden=!demo;
+ var k=0,html="";
+ MENU.forEach(function(g){html+="<h2>"+esc(g.cat)+"</h2>";g.items.forEach(function(it){
+   it.id=k++;html+='<div class="it"><div class="i"><b>'+esc(it.n)+"</b><small>"+fmt(it.p)+'</small></div><div class="q"><button type="button" data-d="-1" data-i="'+it.id+'" aria-label="Quitar uno">−</button><span id="c'+it.id+'">0</span><button type="button" data-d="1" data-i="'+it.id+'" aria-label="Agregar uno">+</button></div></div>';
+ })});
+ $("menu").innerHTML=html;
+ var flat=[];MENU.forEach(function(g){g.items.forEach(function(i){flat[i.id]=i})});
+ function total(){var t=0,c=0;Object.keys(cart).forEach(function(i){t+=cart[i]*flat[i].p;c+=cart[i]});return{t:t,c:c}}
+ function pintar(){var r=total();$("cant").textContent=r.c+(r.c===1?" ítem":" ítems");$("total").textContent=fmt(r.t);$("enviar").disabled=r.c===0||demo}
+ $("menu").addEventListener("click",function(e){var b=e.target.closest("button[data-i]");if(!b)return;var i=b.dataset.i,n=Math.max(0,(cart[i]||0)+parseInt(b.dataset.d,10));if(n)cart[i]=n;else delete cart[i];$("c"+i).textContent=n;pintar()});
+ $("enviar").onclick=function(){
+  var t="*Pedido para "+NEGOCIO.nombre+"*\n";
+  Object.keys(cart).forEach(function(i){t+="• "+cart[i]+" x "+flat[i].n+" = "+fmt(cart[i]*flat[i].p)+"\n"});
+  t+="\n*Total: "+fmt(total().t)+"*\n"+NEGOCIO.sinpe;
+  if($("cliente").value)t+="\nNombre: "+$("cliente").value;if($("nota").value)t+="\nNota: "+$("nota").value;
+  window.open("https://wa.me/"+NEGOCIO.whatsapp+"?text="+encodeURIComponent(t),"_blank","noopener");
+ };
+ pintar();
+})();
+</script></body></html>

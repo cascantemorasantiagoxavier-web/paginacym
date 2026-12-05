@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de precio de venta con margen e IVA</title>
+<meta name="description" content="Calcule el precio de venta de un producto a partir de su costo, el margen que quiere ganar y el IVA. Gratis y sin cuenta.">
+<style>
+:root{--c:#0369A1;--ink:#12202b;--line:#d6e2ec}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#f5f9fc}
+header{background:var(--c);color:#fff;padding:18px 20px}h1{margin:0;font-size:21px}header p{margin:4px 0 0;font-size:14px;opacity:.92}
+main{max-width:640px;margin:0 auto;padding:16px 14px 50px}.caja{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+label{display:block;font-size:12px;font-weight:600;margin:10px 0 3px;color:#42525c}input,select{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit}
+.res div{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #eef3f7}.res .t{font-size:20px;font-weight:800;border:0;color:var(--c)}
+.nota{font-size:12px;color:#5a6b74}
+</style></head><body>
+<header><h1>Calculadora de precio con margen e IVA</h1><p>Del costo al precio final, sin hojas de cálculo.</p></header>
+<main>
+<section class="caja">
+ <label for="costo">Costo del producto (sin IVA)</label><input id="costo" type="number" min="0" step="any" value="1000">
+ <label for="modo">El porcentaje que ingresa es…</label>
+ <select id="modo"><option value="margen">Margen: ganancia como % del precio de venta</option><option value="recargo">Recargo: ganancia como % sobre el costo</option></select>
+ <label for="pct">Porcentaje de ganancia</label><input id="pct" type="number" min="0" step="any" value="30">
+ <label for="iva">IVA</label><select id="iva"><option value="13">13 %</option><option value="4">4 %</option><option value="2">2 %</option><option value="1">1 %</option><option value="0">Exento</option></select>
+</section>
+<section class="caja res" aria-live="polite">
+ <div><span>Precio de venta sin IVA</span><b id="pv">-</b></div>
+ <div><span>Ganancia por unidad</span><b id="gan">-</b></div>
+ <div><span>IVA</span><b id="ivaM">-</b></div>
+ <div class="t"><span>Precio final al cliente</span><b id="fin">-</b></div>
+ <p class="nota" id="aviso"></p>
+</section>
+<p class="nota">Confirme con su contador la tarifa de IVA que corresponde a cada producto. Esta calculadora es solo una ayuda; no sustituye asesoría contable.</p>
+</main>
+<script>
+(function(){
+ var $=function(i){return document.getElementById(i)};
+ function f(n){return isFinite(n)?(Math.round(n*100)/100).toLocaleString("es-CR",{minimumFractionDigits:2,maximumFractionDigits:2}):"-"}
+ function calc(){
+  var c=parseFloat($("costo").value)||0,p=parseFloat($("pct").value)||0,i=parseFloat($("iva").value)||0,pv,av="";
+  if($("modo").value==="margen"){ if(p>=100){pv=NaN;av="El margen debe ser menor a 100 %.";}else pv=c/(1-p/100); }
+  else pv=c*(1+p/100);
+  var g=pv-c,ivaM=pv*i/100;
+  $("pv").textContent=f(pv);$("gan").textContent=f(g);$("ivaM").textContent=f(ivaM);$("fin").textContent=f(pv+ivaM);$("aviso").textContent=av;
+ }
+ document.addEventListener("input",calc);document.addEventListener("change",calc);calc();
+})();
+</script></body></html>

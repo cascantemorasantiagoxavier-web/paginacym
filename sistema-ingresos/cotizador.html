@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CotiRápido · Cotizaciones claras en 2 minutos</title>
+<meta name="description" content="Genere cotizaciones y presupuestos con IVA en su navegador, sin cuenta y sin enviar sus datos a ningún servidor.">
+<style>
+:root{--c:#0F766E;--ink:#12202b;--soft:#eef4f3;--line:#d6e2e0}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#f6f9f8}
+header{background:var(--c);color:#fff;padding:18px 20px}
+header h1{margin:0;font-size:22px} header p{margin:4px 0 0;opacity:.9;font-size:14px}
+main{max-width:980px;margin:0 auto;padding:18px 14px 60px}
+.caja{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+h2{margin:0 0 10px;font-size:16px}
+.fila{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+label{display:block;font-size:12px;font-weight:600;margin-bottom:3px;color:#42525c}
+input,select,textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+textarea{min-height:60px;resize:vertical}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;color:#42525c;padding:6px 4px;border-bottom:1px solid var(--line)}
+td{padding:5px 4px;vertical-align:top}
+td input,td select{padding:7px 8px}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;padding-top:12px}
+.btn{border:0;border-radius:9px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer;background:var(--c);color:#fff}
+.btn.claro{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.btn.chico{padding:6px 9px;font-size:13px}
+.acciones{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.totales{margin-left:auto;width:min(340px,100%);font-size:15px}
+.totales div{display:flex;justify-content:space-between;padding:4px 0}
+.totales .t{font-size:19px;font-weight:800;border-top:2px solid var(--ink);margin-top:4px;padding-top:8px}
+.nota{font-size:12px;color:#5a6b74;margin-top:8px}
+#doc{display:none}
+@media print{
+ body{background:#fff}header,main>.caja,.acciones,.nota-pantalla{display:none!important}
+ main{padding:0;max-width:none}#doc{display:block}
+}
+#doc{background:#fff;padding:28px;font-size:14px}
+#doc h2{font-size:26px;margin:0}
+#doc .cab{display:flex;justify-content:space-between;gap:20px;border-bottom:3px solid var(--c);padding-bottom:12px;margin-bottom:14px}
+#doc table th{background:var(--soft);padding:7px}#doc td{border-bottom:1px solid var(--line);padding:7px}
+#doc .n{text-align:right}
+</style>
+</head>
+<body>
+<header><h1>CotiRápido</h1><p>Arme una cotización con IVA y guárdela como PDF. Todo ocurre en su navegador; nada se envía a internet.</p></header>
+<main>
+ <section class="caja">
+  <h2>Datos del emisor y del cliente</h2>
+  <div class="fila">
+   <div><label>Su negocio</label><input id="emisor" placeholder="Nombre del negocio"></div>
+   <div><label>Teléfono o correo</label><input id="contacto" placeholder="Para que el cliente le responda"></div>
+   <div><label>Cliente</label><input id="cliente" placeholder="Nombre del cliente"></div>
+   <div><label>Fecha</label><input id="fecha" type="date"></div>
+   <div><label>Validez (días)</label><input id="validez" type="number" min="1" value="15"></div>
+   <div><label>Moneda</label><select id="moneda"><option value="₡">Colones (₡)</option><option value="$">Dólares ($)</option></select></div>
+  </div>
+ </section>
+
+ <section class="caja">
+  <h2>Detalle</h2>
+  <table>
+   <thead><tr><th style="width:42%">Descripción</th><th>Cant.</th><th>Precio unit.</th><th>IVA</th><th class="n" style="text-align:right">Total</th><th></th></tr></thead>
+   <tbody id="lineas"></tbody>
+  </table>
+  <div class="acciones"><button class="btn claro chico" id="agregar" type="button">+ Agregar línea</button></div>
+  <div class="fila" style="margin-top:12px">
+   <div><label>Descuento (%)</label><input id="descuento" type="number" min="0" max="100" value="0"></div>
+   <div><label>Notas o condiciones</label><textarea id="notas" placeholder="Forma de pago, tiempo de entrega..."></textarea></div>
+  </div>
+  <div class="totales" aria-live="polite">
+   <div><span>Subtotal</span><span id="tSub">0</span></div>
+   <div><span>Descuento</span><span id="tDes">0</span></div>
+   <div><span>IVA</span><span id="tIva">0</span></div>
+   <div class="t"><span>Total</span><span id="tTot">0</span></div>
+  </div>
+  <div class="acciones">
+   <button class="btn" id="imprimir" type="button">Guardar como PDF / Imprimir</button>
+   <button class="btn claro" id="copiar" type="button">Copiar para WhatsApp</button>
+   <button class="btn claro" id="limpiar" type="button">Empezar de nuevo</button>
+  </div>
+  <p class="nota nota-pantalla">Esto es un presupuesto, no una factura electrónica. Los datos se guardan solo en este navegador. Confirme con su contador la tarifa de IVA que corresponde a cada producto o servicio.</p>
+ </section>
+ <section id="doc" aria-hidden="true"></section>
+</main>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var KEY="cotirapido.v1";
+  var TARIFAS=[["13","13 %"],["4","4 %"],["2","2 %"],["1","1 %"],["0","Exento (0 %)"]];
+  function fmt(n,m){return m+" "+(Math.round(n*100)/100).toLocaleString("es-CR",{minimumFractionDigits:2,maximumFractionDigits:2})}
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  function fila(l){
+    l=l||{d:"",q:1,p:0,i:"13"};
+    var tr=document.createElement("tr");
+    tr.innerHTML='<td><input class="d" placeholder="Producto o servicio" value="'+esc(l.d)+'"></td>'+
+      '<td><input class="q" type="number" min="0" step="any" value="'+esc(l.q)+'" style="width:72px"></td>'+
+      '<td><input class="p" type="number" min="0" step="any" value="'+esc(l.p)+'" style="width:110px"></td>'+
+      '<td><select class="i">'+TARIFAS.map(function(t){return '<option value="'+t[0]+'"'+(t[0]==l.i?" selected":"")+'>'+t[1]+'</option>'}).join("")+'</select></td>'+
+      '<td class="n tl">0</td><td><button class="btn claro chico x" type="button" aria-label="Quitar línea">✕</button></td>';
+    $("lineas").appendChild(tr);
+  }
+  function leer(){
+    return Array.prototype.map.call($("lineas").children,function(tr){
+      return {d:tr.querySelector(".d").value,q:parseFloat(tr.querySelector(".q").value)||0,p:parseFloat(tr.querySelector(".p").value)||0,i:tr.querySelector(".i").value};
+    });
+  }
+  function calc(){
+    var m=$("moneda").value,ls=leer(),desc=Math.min(100,Math.max(0,parseFloat($("descuento").value)||0))/100;
+    var sub=0,iva=0;
+    ls.forEach(function(l,k){
+      var base=l.q*l.p;sub+=base;iva+=base*(1-desc)*(parseFloat(l.i)/100);
+      $("lineas").children[k].querySelector(".tl").textContent=fmt(base,m);
+    });
+    var d=sub*desc;
+    $("tSub").textContent=fmt(sub,m);$("tDes").textContent="-"+fmt(d,m);$("tIva").textContent=fmt(iva,m);$("tTot").textContent=fmt(sub-d+iva,m);
+    return {ls:ls,sub:sub,d:d,iva:iva,tot:sub-d+iva,m:m};
+  }
+  function guardar(){
+    try{localStorage.setItem(KEY,JSON.stringify({e:$("emisor").value,c:$("contacto").value,cl:$("cliente").value,f:$("fecha").value,v:$("validez").value,m:$("moneda").value,ds:$("descuento").value,n:$("notas").value,ls:leer()}))}catch(e){}
+  }
+  function cargar(){
+    var s=null;try{s=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}
+    $("fecha").value=(s&&s.f)||new Date().toISOString().slice(0,10);
+    if(!s){fila();return}
+    $("emisor").value=s.e||"";$("contacto").value=s.c||"";$("cliente").value=s.cl||"";$("validez").value=s.v||15;$("moneda").value=s.m||"₡";$("descuento").value=s.ds||0;$("notas").value=s.n||"";
+    (s.ls&&s.ls.length?s.ls:[null]).forEach(function(l){fila(l||undefined)});
+  }
+  function refrescar(){calc();guardar()}
+  document.addEventListener("input",refrescar);
+  document.addEventListener("change",refrescar);
+  $("agregar").onclick=function(){fila();refrescar()};
+  $("lineas").addEventListener("click",function(e){
+    var b=e.target.closest(".x");if(!b)return;
+    if($("lineas").children.length>1)b.closest("tr").remove();refrescar();
+  });
+  $("limpiar").onclick=function(){
+    if(!confirm("¿Borrar esta cotización y empezar de nuevo?"))return;
+    localStorage.removeItem(KEY);$("lineas").innerHTML="";["emisor","contacto","cliente","notas"].forEach(function(i){$(i).value=""});
+    $("descuento").value=0;$("validez").value=15;$("fecha").value=new Date().toISOString().slice(0,10);fila();calc();
+  };
+  function texto(r){
+    var t="*Cotización"+($("emisor").value?" - "+$("emisor").value:"")+"*\n";
+    if($("cliente").value)t+="Para: "+$("cliente").value+"\n";
+    t+="Fecha: "+$("fecha").value+" · Válida "+($("validez").value||15)+" días\n\n";
+    r.ls.filter(function(l){return l.d||l.q*l.p}).forEach(function(l){t+="• "+(l.d||"Ítem")+" x"+l.q+" = "+fmt(l.q*l.p,r.m)+"\n"});
+    t+="\nSubtotal: "+fmt(r.sub,r.m)+"\n";if(r.d)t+="Descuento: -"+fmt(r.d,r.m)+"\n";
+    t+="IVA: "+fmt(r.iva,r.m)+"\n*Total: "+fmt(r.tot,r.m)+"*";
+    if($("notas").value)t+="\n\n"+$("notas").value;
+    return t;
+  }
+  $("copiar").onclick=function(){
+    var t=texto(calc()),b=$("copiar");
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent="¡Copiado!"},function(){prompt("Copie el texto:",t)});
+    setTimeout(function(){b.textContent="Copiar para WhatsApp"},1500);
+  };
+  $("imprimir").onclick=function(){
+    var r=calc(),rows=r.ls.filter(function(l){return l.d||l.q*l.p}).map(function(l){
+      return "<tr><td>"+esc(l.d)+"</td><td class='n'>"+esc(l.q)+"</td><td class='n'>"+fmt(l.p,r.m)+"</td><td class='n'>"+esc(l.i)+" %</td><td class='n'>"+fmt(l.q*l.p,r.m)+"</td></tr>";
+    }).join("");
+    $("doc").innerHTML="<div class='cab'><div><h2>Cotización</h2><div>"+esc($("emisor").value)+"</div><div>"+esc($("contacto").value)+"</div></div><div style='text-align:right'><div><b>Cliente:</b> "+esc($("cliente").value)+"</div><div><b>Fecha:</b> "+esc($("fecha").value)+"</div><div><b>Válida:</b> "+esc($("validez").value||15)+" días</div></div></div>"+
+      "<table><thead><tr><th>Descripción</th><th class='n'>Cant.</th><th class='n'>Precio</th><th class='n'>IVA</th><th class='n'>Total</th></tr></thead><tbody>"+rows+"</tbody></table>"+
+      "<div class='totales' style='margin-top:14px'><div><span>Subtotal</span><span>"+fmt(r.sub,r.m)+"</span></div>"+(r.d?"<div><span>Descuento</span><span>-"+fmt(r.d,r.m)+"</span></div>":"")+"<div><span>IVA</span><span>"+fmt(r.iva,r.m)+"</span></div><div class='t'><span>Total</span><span>"+fmt(r.tot,r.m)+"</span></div></div>"+
+      ($("notas").value?"<p><b>Condiciones:</b> "+esc($("notas").value).replace(/\n/g,"<br>")+"</p>":"")+"<p style='font-size:11px;color:#667'>Presupuesto informativo; no constituye factura electrónica.</p>";
+    window.print();
+  };
+  cargar();calc();
+})();
+</script>
+</body>
+</html>

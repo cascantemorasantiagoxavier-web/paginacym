@@ -1,0 +1,2 @@
+codigo,producto,categoria,unidad,cantidad,costo_unitario,precio_venta,minimo_alerta,proveedor
+EJ-001,Ejemplo: tornillo 1 pulgada,Tornillos,caja,10,0,0,3,Proveedor ejemplo
