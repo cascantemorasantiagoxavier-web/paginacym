@@ -16,3 +16,11 @@
 ## Falta (necesita al dueño)
 - CJ_API_KEY (variable de entorno). Sin ella no hay productos ni costos reales.
 - PayPal Business verificado. Plan de Shopify, dominio, app de CJ: requieren autorización o dinero.
+
+## Revisión previa a publicar (2026-12-06)
+- Quitadas las afirmaciones de entrega "3 a 7 días" y de devolución "30 días" (tema y páginas). Pendiente verificar con CJ y definir la política final.
+- FAQ y políticas ya no afirman que se acepta PayPal.
+- Eliminada la sección de productos de ejemplo del inicio (0 productos en la tienda).
+- Contact Us con formulario nativo de Shopify (envía al correo de la tienda).
+- Shopify creó solo la página "Tus opciones de privacidad" (en español, automática) y la puso en el menú del pie.
+- Tema guardado, NO publicado. Tienda con contraseña.
